@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AmazonProductController;
 use App\Http\Controllers\DomicilioEntregaController;
 use App\Http\Controllers\EntregaDiariaController;
 use App\Http\Controllers\MenuController;
@@ -7,15 +8,17 @@ use App\Http\Controllers\PagoController;
 use App\Http\Controllers\PersonaController;
 use App\Http\Controllers\PlanSuscripcionController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicoController;
 use App\Http\Controllers\SuscripcionUsuarioController;
 use App\Http\Controllers\TagNutricionalController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\ViandaController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [PublicoController::class, 'inicio'])->name('publico.inicio');
+Route::get('/catalogo', [PublicoController::class, 'catalogo'])->name('publico.catalogo');
+Route::get('/contratar', [PublicoController::class, 'registro'])->name('publico.registro');
+Route::post('/contratar', [PublicoController::class, 'registrarInteres'])->name('publico.registrar-interes');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -36,6 +39,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('viandas', ViandaController::class);
     Route::resource('tags-nutricionales', TagNutricionalController::class)->parameters(['tags-nutricionales' => 'tagNutricional']);
     Route::resource('entregas-diarias', EntregaDiariaController::class)->parameters(['entregas-diarias' => 'entregasDiaria']);
+
+    Route::get('/amazon-productos', [AmazonProductController::class, 'index'])->name('amazon.productos');
 });
 
 require __DIR__.'/auth.php';

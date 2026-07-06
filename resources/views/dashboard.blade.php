@@ -3,6 +3,17 @@
         <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-200">Panel de Administración</h2>
     </x-slot>
 
+    <div class="mb-6 p-4 bg-gradient-to-r from-green-500 to-green-700 rounded-lg shadow flex items-center justify-between">
+        <div>
+            <p class="text-white font-semibold">Vista pública del sitio</p>
+            <p class="text-green-100 text-sm">Mirá cómo ven los clientes tu catálogo y planes</p>
+        </div>
+        <a href="{{ route('publico.inicio') }}" target="_blank" class="px-5 py-2 bg-white text-green-700 rounded-lg font-semibold hover:bg-green-50 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            Ver sitio público
+        </a>
+    </div>
+
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         <a href="{{ route('personas.index') }}" class="p-6 bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-md transition">
             <div class="flex items-center gap-4">
@@ -108,6 +119,18 @@
                 <div>
                     <p class="text-lg font-semibold text-gray-800 dark:text-gray-200">Tags</p>
                     <p class="text-sm text-gray-500">Tags nutricionales</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="{{ route('amazon.productos') }}" class="p-6 bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-md transition">
+            <div class="flex items-center gap-4">
+                <div class="p-3 bg-yellow-100 dark:bg-yellow-900 rounded-full">
+                    <svg class="w-6 h-6 text-yellow-600 dark:text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
+                </div>
+                <div>
+                    <p class="text-lg font-semibold text-gray-800 dark:text-gray-200">Amazon</p>
+                    <p class="text-sm text-gray-500">Productos relacionados</p>
                 </div>
             </div>
         </a>
