@@ -8,7 +8,7 @@
             @csrf @method('PUT')
             <div>
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('Usuario') }}</label>
-                <select name="usuario_id" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <select name="usuario_id" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-green-500 focus:ring-green-500">
                     <option value="">{{ __('Seleccionar...') }}</option>
                     @foreach ($usuarios as $usuario)
                         <option value="{{ $usuario->id }}" {{ old('usuario_id', $suscripcionesUsuario->usuario_id) == $usuario->id ? 'selected' : '' }}>{{ $usuario->email }}</option>
@@ -18,7 +18,7 @@
             </div>
             <div>
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('Plan') }}</label>
-                <select name="plan_id" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <select name="plan_id" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-green-500 focus:ring-green-500">
                     <option value="">{{ __('Seleccionar...') }}</option>
                     @foreach ($planes as $plan)
                         <option value="{{ $plan->id }}" {{ old('plan_id', $suscripcionesUsuario->plan_id) == $plan->id ? 'selected' : '' }}>{{ $plan->nombre }}</option>
@@ -28,17 +28,17 @@
             </div>
             <div>
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('Fecha de Inicio') }}</label>
-                <input type="date" name="fecha_inicio" value="{{ old('fecha_inicio', $suscripcionesUsuario->fecha_inicio?->format('Y-m-d')) }}" required class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <input type="date" name="fecha_inicio" value="{{ old('fecha_inicio', $suscripcionesUsuario->fecha_inicio?->format('Y-m-d')) }}" required class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-green-500 focus:ring-green-500">
                 @error('fecha_inicio') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
             <div>
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('Fecha de Fin') }}</label>
-                <input type="date" name="fecha_fin" value="{{ old('fecha_fin', $suscripcionesUsuario->fecha_fin?->format('Y-m-d')) }}" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <input type="date" name="fecha_fin" value="{{ old('fecha_fin', $suscripcionesUsuario->fecha_fin?->format('Y-m-d')) }}" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-green-500 focus:ring-green-500">
                 @error('fecha_fin') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
             <div>
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('Estado') }}</label>
-                <select name="estado" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <select name="estado" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-green-500 focus:ring-green-500">
                     <option value="Activa" {{ old('estado', $suscripcionesUsuario->estado) == 'Activa' ? 'selected' : '' }}>{{ __('Activa') }}</option>
                     <option value="Pausada" {{ old('estado', $suscripcionesUsuario->estado) == 'Pausada' ? 'selected' : '' }}>{{ __('Pausada') }}</option>
                     <option value="Cancelada" {{ old('estado', $suscripcionesUsuario->estado) == 'Cancelada' ? 'selected' : '' }}>{{ __('Cancelada') }}</option>

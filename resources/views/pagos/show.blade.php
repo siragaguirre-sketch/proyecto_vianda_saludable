@@ -12,7 +12,7 @@
                 <div><dt class="text-sm text-gray-500">{{ __('Método') }}</dt><dd class="text-gray-900 dark:text-gray-100">{{ $pago->metodo_pago ?? '-' }}</dd></div>
                 <div><dt class="text-sm text-gray-500">{{ __('Estado') }}</dt><dd class="text-gray-900 dark:text-gray-100">{{ $pago->estado_pago }}</dd></div>
                 <div><dt class="text-sm text-gray-500">{{ __('Transacción Externa') }}</dt><dd class="text-gray-900 dark:text-gray-100">{{ $pago->transaccion_externa_id ?? '-' }}</dd></div>
-                <div><dt class="text-sm text-gray-500">{{ __('Comprobante') }}</dt><dd class="text-gray-900 dark:text-gray-100">@if($pago->comprobante_url) <a href="{{ $pago->comprobante_url }}" target="_blank" class="text-blue-600 hover:underline">{{ __('Ver comprobante') }}</a> @else - @endif</dd></div>
+                <div><dt class="text-sm text-gray-500">{{ __('Comprobante') }}</dt><dd class="text-gray-900 dark:text-gray-100">@if($pago->comprobante_url) <a href="{{ $pago->comprobante_url }}" target="_blank" class="text-green-600 hover:underline">{{ __('Ver comprobante') }}</a> @else - @endif</dd></div>
             </dl>
         </div>
 

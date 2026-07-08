@@ -8,7 +8,7 @@
             @csrf @method('PUT')
             <div>
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('Persona') }}</label>
-                <select name="persona_id" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <select name="persona_id" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-green-500 focus:ring-green-500">
                     <option value="">{{ __('Seleccionar...') }}</option>
                     @foreach ($personas as $persona)
                         <option value="{{ $persona->id }}" {{ old('persona_id', $usuario->persona_id) == $persona->id ? 'selected' : '' }}>{{ $persona->nombre }} {{ $persona->apellido }}</option>
@@ -18,17 +18,17 @@
             </div>
             <div>
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('Email') }}</label>
-                <input type="email" name="email" value="{{ old('email', $usuario->email) }}" required class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <input type="email" name="email" value="{{ old('email', $usuario->email) }}" required class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-green-500 focus:ring-green-500">
                 @error('email') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
             <div>
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('Contraseña (dejar vacío para mantener)') }}</label>
-                <input type="password" name="password" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <input type="password" name="password" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-green-500 focus:ring-green-500">
                 @error('password') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
             <div>
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('Rol') }}</label>
-                <select name="rol" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <select name="rol" class="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-green-500 focus:ring-green-500">
                     <option value="cliente" {{ old('rol', $usuario->rol) == 'cliente' ? 'selected' : '' }}>{{ __('Cliente') }}</option>
                     <option value="admin" {{ old('rol', $usuario->rol) == 'admin' ? 'selected' : '' }}>{{ __('Admin') }}</option>
                 </select>

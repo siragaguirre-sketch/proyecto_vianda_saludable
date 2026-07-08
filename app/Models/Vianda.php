@@ -50,4 +50,29 @@ class Vianda extends Model
     {
         return $this->hasMany(EntregaDiaria::class, 'vianda_id');
     }
+
+    public function ingredientes(): HasMany
+    {
+        return $this->hasMany(IngredienteVianda::class, 'vianda_id');
+    }
+
+    public function getTotalCaloriasAttribute(): float
+    {
+        return $this->ingredientes->sum(fn ($i) => ($i->calorias ?? 0) * $i->cantidad);
+    }
+
+    public function getTotalProteinasAttribute(): float
+    {
+        return $this->ingredientes->sum(fn ($i) => ($i->proteinas ?? 0) * $i->cantidad);
+    }
+
+    public function getTotalGrasasAttribute(): float
+    {
+        return $this->ingredientes->sum(fn ($i) => ($i->grasas ?? 0) * $i->cantidad);
+    }
+
+    public function getTotalCarbohidratosAttribute(): float
+    {
+        return $this->ingredientes->sum(fn ($i) => ($i->carbohidratos ?? 0) * $i->cantidad);
+    }
 }

@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Interesado;
+use App\Models\Menu;
 use App\Models\PlanSuscripcion;
-use App\Models\Vianda;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -12,20 +13,41 @@ class PublicoController extends Controller
 {
     public function inicio(): View
     {
-        $viandas = Vianda::with('tagsNutricionales')->inRandomOrder()->take(4)->get();
-        $planes = PlanSuscripcion::all();
-        return view('publico.inicio', compact('viandas', 'planes'));
+        $menus = Menu::withCount('viandas')->orderBy('id', 'desc')->take(4)->get();
+        $planes = PlanSuscripcion::take(3)->get();
+        return view('publico.inicio', compact('menus', 'planes'));
     }
 
     public function catalogo(): View
     {
-        $viandas = Vianda::with('tagsNutricionales')->paginate(9);
-        return view('publico.catalogo', compact('viandas'));
+        $menus = Menu::withCount('viandas')->paginate(9);
+        return view('publico.catalogo', compact('menus'));
+    }
+
+    public function menu(Menu $menu): View
+    {
+        $menu->load(['menuViandas.vianda.tagsNutricionales']);
+        $dias = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+
+        $agrupado = [];
+        foreach ($dias as $dia) {
+            $items = $menu->menuViandas->where('dia_semana', $dia);
+            if ($items->count()) {
+                $agrupado[$dia] = $items;
+            }
+        }
+
+        return view('publico.menu', compact('menu', 'agrupado'));
+    }
+
+    public function nosotros(): View
+    {
+        return view('publico.nosotros');
     }
 
     public function registro(): View
     {
-        $planes = PlanSuscripcion::all();
+        $planes = PlanSuscripcion::take(3)->get();
         return view('publico.registro', compact('planes'));
     }
 
@@ -40,7 +62,8 @@ class PublicoController extends Controller
             'mensaje' => 'nullable|string|max:500',
         ]);
 
-        // Guardar en sesión o enviar email (por ahora solo mensaje de éxito)
+        Interesado::create($validated);
+
         session()->flash('success', 'Gracias por tu interés, ' . $validated['nombre'] . '. Te contactaremos pronto.');
 
         return redirect()->route('publico.registro');
