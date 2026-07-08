@@ -28,9 +28,14 @@ class MenuController extends Controller
         $validated = $request->validate([
             'nombre' => 'required|string|max:100',
             'descripcion' => 'nullable|string',
+            'imagen' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'fecha_inicio' => 'nullable|date',
             'fecha_fin' => 'nullable|date|after_or_equal:fecha_inicio',
         ]);
+
+        if ($request->hasFile('imagen')) {
+            $validated['imagen'] = $request->file('imagen')->store('menus', 'public');
+        }
 
         $menu = Menu::create($validated);
 
@@ -60,9 +65,17 @@ class MenuController extends Controller
         $validated = $request->validate([
             'nombre' => 'required|string|max:100',
             'descripcion' => 'nullable|string',
+            'imagen' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'fecha_inicio' => 'nullable|date',
             'fecha_fin' => 'nullable|date|after_or_equal:fecha_inicio',
         ]);
+
+        if ($request->hasFile('imagen')) {
+            if ($menu->imagen) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($menu->imagen);
+            }
+            $validated['imagen'] = $request->file('imagen')->store('menus', 'public');
+        }
 
         $menu->update($validated);
 
@@ -75,6 +88,9 @@ class MenuController extends Controller
 
     public function destroy(Menu $menu): RedirectResponse
     {
+        if ($menu->imagen) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($menu->imagen);
+        }
         $menu->delete();
         return redirect()->route('menus.index')->with('success', 'Menú eliminado correctamente.');
     }

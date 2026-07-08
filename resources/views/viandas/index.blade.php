@@ -23,7 +23,7 @@
         </div>
         <table class="w-full text-sm">
             <thead>
-                <tr class="bg-gray-50 text-gray-500 uppercase text-xs tracking-wider">
+                <tr class="bg-gray-100 text-gray-700 uppercase text-xs tracking-wider">
                     <th class="px-4 py-3.5 text-left font-semibold">ID</th>
                     <th class="px-4 py-3.5 text-left font-semibold">Nombre</th>
                     <th class="px-4 py-3.5 text-left font-semibold">Calorías</th>

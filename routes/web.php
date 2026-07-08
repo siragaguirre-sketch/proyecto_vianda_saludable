@@ -23,8 +23,13 @@ Route::get('/contratar', [PublicoController::class, 'registro'])->name('publico.
 Route::post('/contratar', [PublicoController::class, 'registrarInteres'])->name('publico.registrar-interes');
 
 Route::get('/dashboard', function () {
+    if (Auth::user()->email !== 'admin@viandas.com') {
+        return redirect()->route('publico.mi-cuenta');
+    }
     return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+})->middleware(['auth'])->name('dashboard');
+
+Route::get('/mi-cuenta', [PublicoController::class, 'miCuenta'])->middleware(['auth'])->name('publico.mi-cuenta');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

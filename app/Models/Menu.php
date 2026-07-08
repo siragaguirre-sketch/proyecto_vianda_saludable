@@ -15,6 +15,7 @@ class Menu extends Model
     protected $fillable = [
         'nombre',
         'descripcion',
+        'imagen',
         'fecha_inicio',
         'fecha_fin',
     ];

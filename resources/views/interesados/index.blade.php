@@ -17,11 +17,12 @@
 
         <table class="w-full text-sm">
             <thead>
-                <tr class="bg-gray-50 text-gray-500 uppercase text-xs tracking-wider">
+                <tr class="bg-gray-100 text-gray-700 uppercase text-xs tracking-wider">
                     <th class="px-4 py-3.5 text-left font-semibold">Nombre</th>
                     <th class="px-4 py-3.5 text-left font-semibold">Email</th>
                     <th class="px-4 py-3.5 text-left font-semibold">Teléfono</th>
                     <th class="px-4 py-3.5 text-left font-semibold">Plan</th>
+                    <th class="px-4 py-3.5 text-left font-semibold">Pago</th>
                     <th class="px-4 py-3.5 text-left font-semibold">Fecha</th>
                     <th class="px-4 py-3.5 text-center font-semibold">Estado</th>
                     <th class="px-4 py-3.5 text-right font-semibold">Acciones</th>
@@ -36,6 +37,7 @@
                         <td class="px-4 py-3.5 text-gray-600">{{ $item->email }}</td>
                         <td class="px-4 py-3.5 text-gray-600">{{ $item->telefono ?? '—' }}</td>
                         <td class="px-4 py-3.5 text-gray-600">{{ $item->plan?->nombre ?? 'Sin plan' }}</td>
+                        <td class="px-4 py-3.5 text-gray-600 capitalize">{{ $item->metodo_pago ?? '—' }}</td>
                         <td class="px-4 py-3.5 text-gray-500 text-xs">{{ $item->created_at->format('d/m/Y H:i') }}</td>
                         <td class="px-4 py-3.5 text-center">
                             @if ($item->estado === 'pendiente')
@@ -79,7 +81,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="px-4 py-12 text-center">
+                        <td colspan="8" class="px-4 py-12 text-center">
                             <div class="flex flex-col items-center gap-2 text-gray-400">
                                 <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                                 <p class="text-sm font-medium">No hay solicitudes registradas</p>

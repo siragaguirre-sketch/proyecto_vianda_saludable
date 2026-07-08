@@ -7,10 +7,11 @@
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
             <h3 class="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-200">{{ __('Datos del Menú') }}</h3>
             <dl class="space-y-3">
-                <div><dt class="text-sm text-gray-500">{{ __('Nombre') }}</dt><dd class="text-gray-900 dark:text-gray-100">{{ $menu->nombre }}</dd></div>
-                <div><dt class="text-sm text-gray-500">{{ __('Descripción') }}</dt><dd class="text-gray-900 dark:text-gray-100">{{ $menu->descripcion ?? '-' }}</dd></div>
-                <div><dt class="text-sm text-gray-500">{{ __('Fecha de Inicio') }}</dt><dd class="text-gray-900 dark:text-gray-100">{{ $menu->fecha_inicio?->format('d/m/Y') ?? '-' }}</dd></div>
-                <div><dt class="text-sm text-gray-500">{{ __('Fecha de Fin') }}</dt><dd class="text-gray-900 dark:text-gray-100">{{ $menu->fecha_fin?->format('d/m/Y') ?? '-' }}</dd></div>
+                <div><dt class="text-sm font-medium text-gray-600">Nombre</dt><dd class="text-gray-900 font-medium">{{ $menu->nombre }}</dd></div>
+                <div><dt class="text-sm font-medium text-gray-600">Descripción</dt><dd class="text-gray-900">{{ $menu->descripcion ?? '-' }}</dd></div>
+                <div><dt class="text-sm font-medium text-gray-600">Imagen</dt><dd class="text-gray-900">@if ($menu->imagen) <div class="admin-img mt-1"><img src="{{ str_starts_with($menu->imagen, 'http') ? $menu->imagen : asset('storage/' . $menu->imagen) }}" alt="{{ $menu->nombre }}" class="h-32 w-full object-cover"></div> @else - @endif</dd></div>
+                <div><dt class="text-sm font-medium text-gray-600">Fecha de Inicio</dt><dd class="text-gray-900 font-medium">{{ $menu->fecha_inicio?->format('d/m/Y') ?? '-' }}</dd></div>
+                <div><dt class="text-sm font-medium text-gray-600">Fecha de Fin</dt><dd class="text-gray-900 font-medium">{{ $menu->fecha_fin?->format('d/m/Y') ?? '-' }}</dd></div>
             </dl>
         </div>
 

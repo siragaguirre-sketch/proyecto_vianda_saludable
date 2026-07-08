@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @livewireStyles
 </head>
 <body class="font-sans antialiased bg-gray-50 text-gray-800">
     <nav class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
@@ -23,7 +24,11 @@
                     <a href="{{ route('publico.catalogo') }}" class="text-sm font-medium text-gray-600 hover:text-brand-600">Catálogo</a>
                     <a href="{{ route('publico.registro') }}" class="text-sm font-medium text-gray-600 hover:text-brand-600">Quiero contratar</a>
                     @auth
-                        <a href="{{ route('dashboard') }}" class="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">Admin</a>
+                        @if (Auth::user()->email === 'admin@viandas.com')
+                            <a href="{{ route('dashboard') }}" class="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">Admin</a>
+                        @else
+                            <a href="{{ route('publico.mi-cuenta') }}" class="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">Mi Cuenta</a>
+                        @endif
                     @else
                         <a href="{{ route('login') }}" class="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">Ingresar</a>
                     @endauth
@@ -41,5 +46,6 @@
             <p>&copy; {{ date('Y') }} LiteFood🍃. Comida casera y nutritiva para tu día a día.</p>
         </div>
     </footer>
+    @livewireScripts
 </body>
 </html>

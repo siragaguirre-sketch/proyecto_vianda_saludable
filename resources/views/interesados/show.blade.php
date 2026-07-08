@@ -47,13 +47,38 @@
                     <dd class="text-sm text-gray-900">{{ $interesado->telefono ?? '—' }}</dd>
                 </div>
                 <div class="flex justify-between py-2 border-b border-gray-100">
-                    <dt class="text-sm text-gray-500">Plan de interés</dt>
-                    <dd class="text-sm text-gray-900 font-medium">{{ $interesado->plan?->nombre ?? 'Sin plan específico' }}</dd>
+                    <dt class="text-sm text-gray-600 font-medium">Plan de interés</dt>
+                    <dd class="text-sm text-gray-900 font-semibold">{{ $interesado->plan?->nombre ?? 'Sin plan específico' }}</dd>
+                </div>
+                <div class="flex justify-between py-2 border-b border-gray-100">
+                    <dt class="text-sm text-gray-600 font-medium">Menú seleccionado</dt>
+                    <dd class="text-sm text-gray-900 font-semibold">{{ $interesado->menu?->nombre ?? 'Sin menú específico' }}</dd>
                 </div>
                 <div class="flex justify-between py-2 border-b border-gray-100">
                     <dt class="text-sm text-gray-500">Fecha de solicitud</dt>
                     <dd class="text-sm text-gray-900">{{ $interesado->created_at->format('d/m/Y H:i') }}</dd>
                 </div>
+                <div class="flex justify-between py-2 border-b border-gray-100">
+                    <dt class="text-sm text-gray-500">Método de pago</dt>
+                    <dd class="text-sm text-gray-900 font-medium capitalize">{{ $interesado->metodo_pago ?? '—' }}</dd>
+                </div>
+                @if ($interesado->datos_pago)
+                <div class="py-2 border-b border-gray-100">
+                    <dt class="text-sm text-gray-500 mb-1">Datos del pago</dt>
+                    <dd class="text-sm text-gray-900">
+                        <ul class="space-y-1">
+                            @foreach ($interesado->datos_pago as $key => $value)
+                                @if ($value)
+                                    <li class="flex justify-between">
+                                        <span class="text-gray-500 text-xs capitalize">{{ str_replace('_', ' ', $key) }}</span>
+                                        <span class="font-medium">{{ $value }}</span>
+                                    </li>
+                                @endif
+                            @endforeach
+                        </ul>
+                    </dd>
+                </div>
+                @endif
                 <div class="flex justify-between py-2">
                     <dt class="text-sm text-gray-500">Mensaje</dt>
                     <dd class="text-sm text-gray-900 text-right max-w-xs">{{ $interesado->mensaje ?? 'Sin mensaje' }}</dd>

@@ -4,9 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Interesado;
 use App\Models\Menu;
+use App\Models\Persona;
 use App\Models\PlanSuscripcion;
+use App\Models\Usuario;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class PublicoController extends Controller
@@ -48,7 +51,22 @@ class PublicoController extends Controller
     public function registro(): View
     {
         $planes = PlanSuscripcion::take(3)->get();
-        return view('publico.registro', compact('planes'));
+        $menus = Menu::withCount('viandas')->orderBy('nombre')->get();
+        return view('publico.registro', compact('planes', 'menus'));
+    }
+
+    public function miCuenta(): View
+    {
+        $user = Auth::user();
+        $interesado = Interesado::where('email', $user->email)->with('plan', 'menu')->first();
+
+        $usuario = Usuario::where('email', $user->email)->with('persona')->first();
+        $suscripciones = collect();
+        if ($usuario) {
+            $suscripciones = $usuario->suscripciones()->with('plan', 'entregasDiarias.vianda')->latest()->get();
+        }
+
+        return view('publico.mi-cuenta', compact('user', 'interesado', 'usuario', 'suscripciones'));
     }
 
     public function registrarInteres(Request $request): RedirectResponse
@@ -58,9 +76,16 @@ class PublicoController extends Controller
             'apellido' => 'required|string|max:100',
             'email' => 'required|email|max:150',
             'telefono' => 'nullable|string|max:30',
-            'plan_id' => 'nullable|exists:planes_suscripcion,id',
+            'plan_id' => 'required|exists:planes_suscripcion,id',
+            'menu_id' => 'required|exists:menus,id',
             'mensaje' => 'nullable|string|max:500',
+            'metodo_pago' => 'nullable|string|max:50',
+            'datos' => 'nullable|array',
         ]);
+
+        if ($request->has('datos')) {
+            $validated['datos_pago'] = $request->datos;
+        }
 
         Interesado::create($validated);
 

@@ -90,7 +90,7 @@
 
         <table class="w-full text-sm">
             <thead>
-                <tr class="bg-gray-50 text-gray-500 uppercase text-xs tracking-wider">
+                <tr class="bg-gray-100 text-gray-700 uppercase text-xs tracking-wider">
                     <th class="px-4 py-3 text-left font-semibold">Alimento</th>
                     <th class="px-4 py-3 text-left font-semibold">Cantidad</th>
                     <th class="px-4 py-3 text-right font-semibold">Calorías</th>

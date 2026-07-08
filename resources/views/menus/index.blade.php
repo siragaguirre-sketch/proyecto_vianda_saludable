@@ -23,8 +23,9 @@
         </div>
         <table class="w-full text-sm">
             <thead>
-                <tr class="bg-gray-50 text-gray-500 uppercase text-xs tracking-wider">
+                <tr class="bg-gray-100 text-gray-700 uppercase text-xs tracking-wider">
                     <th class="px-4 py-3.5 text-left font-semibold">ID</th>
+                    <th class="px-4 py-3.5 text-left font-semibold">Imagen</th>
                     <th class="px-4 py-3.5 text-left font-semibold">Nombre</th>
                     <th class="px-4 py-3.5 text-left font-semibold">Inicio</th>
                     <th class="px-4 py-3.5 text-left font-semibold">Fin</th>
@@ -36,9 +37,16 @@
                 @forelse ($menus as $menu)
                     <tr class="hover:bg-green-50/50 transition-colors">
                         <td class="px-4 py-3.5 text-gray-900 font-medium">#{{ $menu->id }}</td>
-                        <td class="px-4 py-3.5 text-gray-700">{{ $menu->nombre }}</td>
-                        <td class="px-4 py-3.5 text-gray-600">{{ $menu->fecha_inicio?->format('d/m/Y') ?? '-' }}</td>
-                        <td class="px-4 py-3.5 text-gray-600">{{ $menu->fecha_fin?->format('d/m/Y') ?? '-' }}</td>
+                        <td class="px-4 py-3.5">
+                            @if ($menu->imagen)
+                                <div class="admin-img-sm"><img src="{{ str_starts_with($menu->imagen, 'http') ? $menu->imagen : asset('storage/' . $menu->imagen) }}" alt="" class="h-10 w-14 object-cover"></div>
+                            @else
+                                <span class="text-gray-500 text-xs font-medium">—</span>
+                            @endif
+                        </td>
+                        <td class="px-4 py-3.5 text-gray-900 font-medium">{{ $menu->nombre }}</td>
+                        <td class="px-4 py-3.5 text-gray-700">{{ $menu->fecha_inicio?->format('d/m/Y') ?? '-' }}</td>
+                        <td class="px-4 py-3.5 text-gray-700">{{ $menu->fecha_fin?->format('d/m/Y') ?? '-' }}</td>
                         <td class="px-4 py-3.5">
                             <span class="inline-flex items-center gap-1 px-2 py-0.5 bg-green-50 text-green-700 rounded-full text-xs font-medium">
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
@@ -64,7 +72,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="px-4 py-12 text-center">
+                        <td colspan="7" class="px-4 py-12 text-center">
                             <div class="flex flex-col items-center gap-2 text-gray-400">
                                 <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
                                 <p class="text-sm font-medium">No hay menús registrados</p>
